@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login e Cadastro</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+background:url('https://images.pexels.com/photos/466685/pexels-photo-466685.jpeg') no-repeat center center/cover;
+}
+
+body::before{
+content:'';
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.45);
+}
+
+.container{
+position:relative;
+width:420px;
+overflow:hidden;
+z-index:1;
+}
+
+.card{
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.3);
+border-radius:25px;
+padding:40px;
+box-shadow:0 8px 32px rgba(0,0,0,.4);
+}
+
+.form-box{
+display:none;
+animation:fade .4s ease;
+}
+
+.form-box.active{
+display:block;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h1{
+text-align:center;
+color:white;
+margin-bottom:25px;
+}
+
+.input-box{
+position:relative;
+margin-bottom:18px;
+}
+
+.input-box input{
+width:100%;
+height:50px;
+padding:0 45px 0 15px;
+border:1px solid rgba(255,255,255,.6);
+border-radius:10px;
+background:rgba(255,255,255,.08);
+outline:none;
+color:white;
+font-size:16px;
+}
+
+.input-box input::placeholder{
+color:white;
+}
+
+.input-box i{
+position:absolute;
+right:15px;
+top:50%;
+transform:translateY(-50%);
+color:white;
+}
+
+.options{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+color:white;
+font-size:14px;
+}
+
+.options a{
+color:white;
+text-decoration:none;
+}
+
+.options a:hover{
+text-decoration:underline;
+}
+
+button{
+width:100%;
+height:50px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-size:18px;
+font-weight:600;
+color:white;
+background:linear-gradient(135deg,#ff69b4,#ff1493);
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.03);
+}
+
+.switch{
+margin-top:20px;
+text-align:center;
+color:white;
+}
+
+.switch a{
+color:white;
+font-weight:600;
+cursor:pointer;
+text-decoration:none;
+}
+
+.switch a:hover{
+text-decoration:underline;
+}
+
+.logo{
+position:absolute;
+top:20px;
+left:20px;
+width:70px;
+height:50px;
+background:#ff1493;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-weight:bold;
+z-index:2;
+border-radius:8px;
+}
+
+.menu{
+position:absolute;
+top:25px;
+right:25px;
+font-size:28px;
+color:white;
+z-index:2;
+cursor:pointer;
+}
+
+@media(max-width:500px){
+
+.container{
+width:90%;
+}
+
+.card{
+padding:30px 20px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="logo">Logo</div>
+
+<div class="menu">
+<i class="fas fa-bars"></i>
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<!-- LOGIN -->
+
+<div class="form-box active" id="login">
+
+<h1>Login</h1>
+
+<div class="input-box">
+<input
+type="email"
+id="loginEmail"
+placeholder="Email"
+required>
+<i class="fa-regular fa-envelope"></i>
+</div>
+
+<div class="input-box">
+<input
+type="password"
+id="loginSenha"
+placeholder="Senha"
+required>
+<i class="fa-solid fa-lock"></i>
+</div>
+
+<div class="options">
+
+<label>
+<input type="checkbox">
+Lembrar
+</label>
+
+<a href="#" onclick="esqueceuSenha()">Esqueceu a senha?</a>
+
+</div>
+
+<button onclick="entrar()">
+Entrar
+</button>
+
+<div class="switch">
+
+Não tem conta?
+
+<a href="#" onclick="showRegister(); return false;">
+Cadastre-se
+</a>
+
+</div>
+
+</div>
+
+<!-- CADASTRO -->
+
+<div class="form-box" id="register">
+
+<h1>Cadastro</h1>
+
+<div class="input-box">
+<input
+type="text"
+id="nome"
+placeholder="Nome Completo">
+<i class="fa-solid fa-user"></i>
+</div>
+
+<div class="input-box">
+<input
+type="email"
+id="cadastroEmail"
+placeholder="Email">
+<i class="fa-regular fa-envelope"></i>
+</div>
+
+<div class="input-box">
+<input
+type="password"
+id="cadastroSenha"
+placeholder="Senha">
+<i class="fa-solid fa-lock"></i>
+</div>
+
+<div class="input-box">
+<input
+type="password"
+id="confirmarSenha"
+placeholder="Confirmar Senha">
+<i class="fa-solid fa-lock"></i>
+</div>
+
+<button onclick="cadastrar()">
+Cadastrar
+</button>
+
+<div class="switch">
+
+Já possui conta?
+
+<a href="#" onclick="showLogin(); return false;">
+Fazer Login
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
